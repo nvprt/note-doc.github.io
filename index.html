@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Physiotherapy Initial Assessment Report to Doctor- Olive Physiotherapy</title>
+  <style>
+    @page {
+      size: letter portrait;
+      margin: 0.35in;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      color: #000000;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-size: 9pt;
+      line-height: 1.25;
+      background-color: #ffffff;
+    }
+
+    /* Header Layout */
+    .header {
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+    .logo-placeholder {
+      width: 110px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 8pt;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .clinic-info {
+      flex: 1;
+    }
+    .clinic-info h1 {
+      margin: 0;
+      font-size: 13pt;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+    .clinic-info p {
+      margin: 2px 0 0 0;
+      font-size: 8.5pt;
+    }
+    .doc-title {
+      text-align: right;
+      font-weight: bold;
+      font-size: 11pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    /* Grid Layouts */
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .col {
+      flex: 1;
+    }
+    
+    .card {
+      border: 1px solid #000000;
+      border-radius: 2px;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+    }
+    
+    .section-header {
+      background-color: #e6e6e6;
+      color: #000000;
+      font-weight: bold;
+      font-size: 9pt;
+      padding: 3px 6px;
+      border: 1px solid #000000;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    /* Form Fields */
+    .field-group {
+      display: flex;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .field-group label {
+      font-weight: bold;
+      width: 120px;
+      font-size: 8.5pt;
+    }
+    input[type="text"], input[type="date"] {
+      flex: 1;
+      border: none;
+      border-bottom: 1px solid #000000;
+      padding: 2px 4px;
+      font-size: 9pt;
+      outline: none;
+      background: transparent;
+    }
+
+    /* Multiline Textareas */
+    textarea {
+      width: 100%;
+      border: 1px solid #000000;
+      border-radius: 2px;
+      padding: 5px;
+      font-size: 8.5pt;
+      resize: vertical;
+      outline: none;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    textarea.clinical-box {
+      height: 48px;
+    }
+    textarea.diag-box {
+      height: 40px;
+    }
+
+    /* Checkbox Grids */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px 6px;
+      font-size: 8.5pt;
+    }
+    .checkbox-grid.three-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .checkbox-item input {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* Work Options */
+    .work-rec-container {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 6px;
+      font-size: 8.5pt;
+    }
+
+    /* Signature Styles */
+    .signature-container {
+      display: flex;
+      gap: 15px;
+      align-items: flex-end;
+      margin-top: 4px;
+    }
+    .canvas-wrapper {
+      border-bottom: 1px solid #000000;
+      display: inline-block;
+      position: relative;
+    }
+    canvas#sig-canvas {
+      width: 220px;
+      height: 38px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .cursive-input {
+      font-family: 'Brush Script MT', 'Comic Sans MS', cursive !important;
+      font-size: 14pt !important;
+    }
+    .clear-btn {
+      font-size: 7.5pt;
+      border: 1px solid #000;
+      background: #fff;
+      cursor: pointer;
+      padding: 1px 4px;
+      margin-left: 4px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 8px;
+      border-top: 1px solid #000000;
+      padding-top: 4px;
+      font-size: 6.5pt;
+      text-align: justify;
+      line-height: 1.1;
+    }
+
+    /* Print Controls Optimization */
+    @media print {
+      .clear-btn {
+        display: none;
+      }
+      textarea {
+        border: 1px solid #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section with Logo Column -->
+  <div class="header">
+    <div class="logo-placeholder">
+ <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJhIiB2aWV3Qm94PSIwIDAgMTc1LjcgMTQ2LjciPgogIDxkZWZzPgogICAgPHN0eWxlPi5ie2ZpbGw6I2ZmZjtzdHJva2U6I2ZlZmZmZjtzdHJva2UtbWl0ZXJsaW1pdDoxMDt9PC9zdHlsZT4KICA8L2RlZnM+CiAgPHBhdGggY2xhc3M9ImIiIGQ9Ik0zNy4xLDU1LjhDMzkuMiwzOC4zLDI0LjksMjAuOSwzLjQsMTQuM2MtLjUtLjItMS4xLDAtMS4xLjVDLTEuMSwzMS45LDExLjYsNDkuNCwzMS45LDU3Yy44LjMsMS42LS40LDEuMS0xLTIuMy0yLjgtNC41LTUuNi02LjctOC41LTIuNi0zLjUtNS4xLTcuMS03LjUtMTAuNS0uNS0uOC45LTEuNCwxLjUtLjYsMy41LDQsNi45LDguMywxMC4yLDEyLjcsMS43LDIuMywzLjQsNC42LDUsNi45LjQuNiwxLjYuNSwxLjctLjJaTTYuOCwyMy41Yy0xLjEtLjUtMS41LTEuNS0xLTIuM3MxLjgtMSwyLjgtLjYsMS41LDEuNSwxLDIuMy0xLjgsMS0yLjguNloiPjwvcGF0aD4KICA8cGF0aCBjbGFzcz0iYiIgZD0iTTMwLjMsNTkuM2MtMTEuMS0zLjYtMjMuOS4yLTMwLjIsOC44LS4yLjIsMCwuNS4yLjYsMTAuNyw0LjEsMjMuMywxLDMwLjMtNi45LjMtLjMsMC0uOC0uNS0uNi0yLC42LTQuMSwxLjItNi4yLDEuNy0yLjYuNi01LjEsMS4yLTcuNiwxLjctLjYuMS0uOC0uNi0uMy0uOCwzLS45LDYuMS0xLjgsOS4yLTIuNiwxLjctLjQsMy4zLS44LDUtMS4yLjUtLjEuNS0uNiwwLS44Wk02LjQsNjhjLS40LjQtMS4xLjQtMS42LjFzLS41LS45LDAtMS4zLDEuMS0uNCwxLjYtLjEuNS45LDAsMS4zWiI+PC9wYXRoPgogIDxwYXRoIGNsYXNzPSJiIiBkPSJNNDAuOCw2NC45Yy0uMy0uNi0xLjYtLjQtMS45LjItMS4yLDMtMi41LDYtNCw5LjEtMS43LDMuNy0zLjYsNy4zLTUuNSwxMC44LS41LjgtMi4yLjYtMS45LS4yLDEuNy00LjQsMy42LTksNS43LTEzLjYsMS4xLTIuNCwyLjMtNC44LDMuNS03LjIuMy0uNi0uNy0xLjEtMS41LS42QzE1LjIsNzQuOCwwLDExNS41LDkuNywxMjkuOWMuMi4zLjkuNCwxLjQuMiwyMC44LTEwLjYsMzcuMi01MC42LDI5LjctNjUuMVpNMTQuOSwxMjAuOGMtMS4yLjMtMi41LDAtMi44LS45cy40LTEuNywxLjctMi4xLDIuNSwwLDIuOC45LS40LDEuNy0xLjcsMi4xWiI+PC9wYXRoPgogIDxwYXRoIGNsYXNzPSJiIiBkPSJNMTUwLjYsMTUuNEMxMzguNyw0LjQsMTIyLjcsMS42LDExNy41LjloMGMtMS4xLS4xLTEuNi0uMi0xLjYtLjItNC44LS43LTE4LjQtMi4zLTMzLjYsMy4yLTExLjUsNC4yLTE4LjMsMTAuNS0yMiwxNC0xNS44LDE0LjktMTguNSwzMi41LTE5LjIsMzkuNiwzLjItOC40LDkuOS0yMiwyNC42LTMzLjMsNi4yLTQuOCwxNC40LTEwLjksMjctMTIuNSw1LjUtLjcsMTAuMi0uMywxMy44LjMuOS4yLDEuOC40LDIuOC43LDIuMy42LDQuOCwxLjQsNy42LDIuNCwwLDAsLjEsMCwuMiwwLDMuMiwxLjMsNi43LDIuOSwxMC4yLDUuMSwyMywxNC40LDI1LjksMzguOSwyNyw0Ny44LDIuMiwxOC41LTMuOCwzMi01LjEsMzQuOS0uNSwxLjItNy41LDE1LjgtMjEsMjQuNi00LjcsMy4xLTguNCw0LjMtMTEuNSw0LjktLjkuMi0yLjQuNC00LjIuNiwwLDAtLjIsMC0uMywwczAsMC0uMSwwYy0yLjQuMS01LjUsMC04LjktLjctNi4yLTEuNC0xMC00LjItMTMuOC03LTMuOC0yLjktOC4zLTctMTIuMy0xMy4yLTguMS0xMi42LTguNC0yNS04LjQtMzIuMSwwLTQuOS40LTkuMSwxLjItMTMuMSwxLjItNiwzLjItMTEuNCw1LjMtMTcuMSw1LjQtMTQuNiwxMC4yLTE3LjksMTQuMy0xOS4xLDItLjYsMy45LS43LDUuNi0uNywxLDAsMS44LDAsMi41LjJoLjJjNiwyLjUsOC4xLDguOCw5LjYsMTIuNiwxLjIsMy4xLDMuMyw4LjguNywxNS40LS42LDEuNi0yLjMsNS42LTYuNyw4LjgtOC40LDYuMS0xOS43LDQuMS0yMS4zLDMuOC41LjMsMi4yLDEuMyw0LjcsMi4zLDAsMCwwLDAsMCwwLDUsMiwxMy4zLDQuMiwyMi43LDEuNywyLjctLjcsNS4xLTEuNyw3LjMtMi45aDBzMCwwLDAsMGgwYzguMi00LjYsMTIuOC0xMi40LDE0LTE5LjQsMS43LTEwLjMtMy45LTE5LjctMTIuMS0yNS42aDBzMCwwLDAsMGgwYy0yLjEtMS41LTQuNC0yLjgtNi44LTMuOS02LjMtMi43LTEyLjUtMy4xLTE3LjEtMi45LTIuNi4xLTQuNy40LTYuMS43LTExLDIuMS0xNy42LDcuOS0yMiwxMi4yLTIyLjksMjIuMi0xNy41LDU1LjYtMTcuMSw1Ny43LDEuMSw2LjIsNi4zLDMzLjksMzMuNiw0OC4zLDQuNCwyLjMsMTMuNSw3LDI1LjksNy41LDAsMCwwLDAsMCwwaDBjLjQsMCwuOCwwLDEuMiwwLDEuMiwwLDIuNCwwLDMuNiwwaDBjMjcuMS0xLjIsNDYuMi0yMi4xLDQ4LjgtMjUuOSwyMS43LTMyLjIsMjEuNy03Ni41LTkuOC0xMDUuM1oiPjwvcGF0aD4KICA8cGF0aCBjbGFzcz0iYiIgZD0iTTExNC43LDczLjZzMCwwLDAsMCI+PC9wYXRoPgogIDxwYXRoIGNsYXNzPSJiIiBkPSJNMTEyLjIsMTMxLjRzMCwwLDAsMCI+PC9wYXRoPgogIDxwYXRoIGNsYXNzPSJiIiBkPSJNNjYuOCwxMi43aDBzMCwwLC4xLDBjMCwwLDAsMC0uMSwwWiI+PC9wYXRoPgo8L3N2Zz4K" alt="" width="110" height="5">
+    </div>
+    <div class="clinic-info">
+      <h1>Olive Physiotherapy & Sports Injury Clinic</h1>
+      <p>103-5503 206 Street, Langley, BC V3A 2C6 | Tel: (672) 888-0077 | Fax: (778) 800-1280</p>
+      <p>Website: OlivePhysio.ca | Email: admin@olivephysio.ca</p>
+    </div>
+    <div class="doc-title">
+      Initial Assessment<br>Report to Doctor
+    </div>
+  </div>
+
+  <!-- Physician & Patient Info -->
+  <div class="row">
+    <div class="col card">
+      <div class="section-header">Referring Physician Information</div>
+      <div class="field-group"><label>To:</label><input type="text" name="physician_name"></div>
+      <div class="field-group"><label>Clinic:</label><input type="text" name="physician_clinic"></div>
+      <div class="field-group"><label>Fax:</label><input type="text" name="physician_fax"></div>
+      <div class="field-group"><label>Date:</label><input type="date" name="referral_date"></div>
+    </div>
+
+    <div class="col card">
+      <div class="section-header">Patient Information</div>
+      <div class="field-group"><label>Patient Name:</label><input type="text" name="patient_name"></div>
+      <div class="field-group"><label>Date of Birth:</label><input type="date" name="patient_dob"></div>
+      <div class="field-group"><label>PHN (Optional):</label><input type="text" name="patient_phn"></div>
+      <div class="field-group"><label>Assessment Date:</label><input type="date" name="assessment_date"></div>
+    </div>
+  </div>
+
+  <!-- Clinical Findings Section -->
+  <div class="card">
+    <div class="section-header">Clinical Findings</div>
+    
+    <!-- Row 1: Subjective Findings -->
+    <div style="margin-bottom: 6px;">
+      <strong>Subjective Findings:</strong>
+      <textarea name="subjective_findings" class="clinical-box"></textarea>
+    </div>
+
+    <!-- Row 2: Objective Findings (Dedicated Row) -->
+    <div style="margin-bottom: 6px;">
+      <strong>Objective Findings:</strong>
+      <textarea name="objective_findings" class="clinical-box"></textarea>
+    </div>
+
+    <!-- Row 3: Multiline Diagnosis / Impression -->
+    <div>
+      <strong>Diagnosis / Clinical Impression:</strong>
+      <textarea name="diagnosis" class="diag-box"></textarea>
+    </div>
+  </div>
+
+  <!-- Treatment Provided Today -->
+  <div class="card">
+    <div class="section-header">Treatment Provided Today</div>
+    <div class="checkbox-grid">
+      <label class="checkbox-item"><input type="checkbox" name="tx_education"> Education</label>
+      <label class="checkbox-item"><input type="checkbox" name="tx_bppv"> BPPV </label>
+      <label class="checkbox-item"><input type="checkbox" name="tx_manual"> Manual Therapy</label>
+      <label class="checkbox-item"><input type="checkbox" name="tx_soft_tissue"> Soft Tissue Mobilization</label>
+      <label class="checkbox-item"><input type="checkbox" name="tx_joint_mob"> Joint Mobilization</label>
+      <label class="checkbox-item"><input type="checkbox" name="tx_ims"> IMS / Dry Needling</label>
+      <label class="checkbox-item"><input type="checkbox" name="tx_electro"> Electrotherapy</label>
+      <label class="checkbox-item"><input type="checkbox" name="tx_ultrasound"> Ultrasound</label>
+      <label class="checkbox-item"><input type="checkbox" name="tx_laser"> Laser Therapy</label>
+      <label class="checkbox-item"><input type="checkbox" name="tx_taping"> Taping</label>
+      <label class="checkbox-item"><input type="checkbox" name="tx_hep"> Home Exercise Prog.</label>
+      <div class="checkbox-item">
+        <span>Other:</span> <input type="text" name="tx_other" style="width: 65%;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Functional Limitations & Work Restrictions -->
+  <div class="row">
+    <div class="col card">
+      <div class="section-header">Functional Limitations</div>
+      <div class="checkbox-grid three-col">
+        <label class="checkbox-item"><input type="checkbox" name="lim_walking"> Walking</label>
+        <label class="checkbox-item"><input type="checkbox" name="lim_standing"> Standing</label>
+        <label class="checkbox-item"><input type="checkbox" name="lim_stairs"> Stairs</label>
+        <label class="checkbox-item"><input type="checkbox" name="lim_sitting"> Sitting</label>
+        <label class="checkbox-item"><input type="checkbox" name="lim_lifting"> Lifting</label>
+        <label class="checkbox-item"><input type="checkbox" name="lim_carrying"> Carrying</label>
+        <label class="checkbox-item"><input type="checkbox" name="lim_dressing"> Dressing</label>
+        <label class="checkbox-item"><input type="checkbox" name="lim_driving"> Driving</label>
+        <label class="checkbox-item"><input type="checkbox" name="lim_work"> Work Duties</label>
+        <label class="checkbox-item" style="grid-column: span 3;"><input type="checkbox" name="lim_grooming"> Grooming</label>
+      </div>
+    </div>
+
+    <div class="col card">
+      <div class="section-header">Work Status & Restrictions</div>
+      <div class="work-rec-container">
+        <label><input type="radio" name="work_status" value="regular"> Fit regular duties</label>
+        <label><input type="radio" name="work_status" value="modified"> Modified duties</label>
+        <label><input type="radio" name="work_status" value="off"> Off work</label>
+      </div>
+      <div class="checkbox-grid three-col">
+        <label class="checkbox-item"><input type="checkbox" name="rest_standing"> Avoid standing</label>
+        <label class="checkbox-item"><input type="checkbox" name="rest_walking"> Avoid walking</label>
+        <label class="checkbox-item"><input type="checkbox" name="rest_bending"> Avoid bending</label>
+        <label class="checkbox-item"><input type="checkbox" name="rest_lifting"> Heavy lifting</label>
+        <label class="checkbox-item"><input type="checkbox" name="rest_kneeling"> Avoid kneeling</label>
+        <label class="checkbox-item"><input type="checkbox" name="rest_running"> Avoid running</label>
+      </div>
+      <div class="field-group" style="margin-top: 4px;">
+        <label style="width: 120px;">Duration:</label>
+        <input type="text" name="restriction_duration">
+      </div>
+    </div>
+  </div>
+
+  <!-- Treatment Plan -->
+  <div class="card">
+    <div class="section-header">Treatment Plan & Recommendations</div>
+    <div class="row" style="margin-bottom: 4px;">
+      <div class="col field-group">
+        <label style="width: 75px;">Frequency:</label>
+        <input type="text" name="plan_frequency">
+      </div>
+      <div class="col field-group">
+        <label style="width: 100px;">Est. Duration:</label>
+        <input type="text" name="plan_duration">
+      </div>
+      <div class="col field-group" style="flex: 0.6;">
+        <label style="width: 130px;">Home Exercise Plan:</label>
+        <label><input type="radio" name="hep_provided" value="yes"> Yes</label>&nbsp;
+        <label><input type="radio" name="hep_provided" value="no"> No</label>
+      </div>
+    </div>
+    <div style="margin-top: 4px;">
+      <strong>Comments / Recommendations to Referring Physician:</strong>
+      <textarea name="physician_comments" style="height: 32px; margin-top: 2px;"></textarea>
+    </div>
+  </div>
+
+  <!-- Signature Block -->
+  <div class="card">
+    <div style="font-size: 8pt; margin-bottom: 4px;">
+      Thank you for referring your patient to <strong>Olive Physiotherapy & Sports Injury Clinic</strong>. Please feel free to contact us if you wish to discuss the treatment plan.
+    </div>
+    <div class="signature-container">
+      <div class="field-group" style="flex: 1;">
+        <label style="width: 130px;">Physiotherapist Name:</label>
+        <input type="text" name="pt_name">
+      </div>
+      
+      <!-- Interactive Touch/Mouse Draw Canvas OR Cursive Field -->
+      <div class="field-group" style="flex: 1;">
+        <label style="width: 65px;">Signature:</label>
+        <div class="canvas-wrapper">
+          <canvas id="sig-canvas"></canvas>
+        </div>
+        <button type="button" class="clear-btn" onclick="clearSignature()">Clear</button>
+      </div>
+
+      <div class="field-group" style="flex: 0.6;">
+        <label style="width: 40px;">Date:</label>
+        <input type="date" name="pt_sign_date">
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <strong>Confidentiality Notice:</strong> This facsimile transmission and any accompanying documents contain confidential information intended solely for the individual or organization to whom they are addressed. If you have received this fax in error, please notify Olive Physiotherapy & Sports Injury Clinic immediately by telephone and permanently destroy all copies of this transmission. Unauthorized use, disclosure, copying, or distribution is strictly prohibited.
+  </div>
+
+  <!-- Interactive Touch/Mouse Signature Script -->
+  <script>
+    const canvas = document.getElementById('sig-canvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+
+    // Adjust resolution for smooth rendering
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#000000';
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startDrawing(e) {
+      drawing = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function draw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function stopDrawing() {
+      drawing = false;
+    }
+
+    function clearSignature() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDrawing);
+    canvas.addEventListener('mouseleave', stopDrawing);
+
+    canvas.addEventListener('touchstart', startDrawing, { passive: false });
+    canvas.addEventListener('touchmove', draw, { passive: false });
+    canvas.addEventListener('touchend', stopDrawing);
+  </script>
+
+</body>
+</html>
